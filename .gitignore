@@ -8,3 +8,5 @@ work
 tests/robot/results
 data
 build
+
+.env

@@ -1,0 +1,154 @@
+{
+  "prediction_cmd": "biophi sapiens {input_file} --output {output_dir}",
+  "inputs": [
+    {
+      "name": "input_file",
+      "flag": "",
+      "description": "Path to input FASTA file containing antibody sequences",
+      "extension": ".fa",
+      "required": true,
+      "remote_path": "/root/input.fa",
+      "input_type": "file"
+    },
+    {
+      "name": "output_dir",
+      "flag": "--output",
+      "description": "Output directory for humanized sequences",
+      "extension": "",
+      "required": true,
+      "remote_path": "/root/outputs",
+      "input_type": "directory",
+      "is_output": true
+    },
+    {
+      "name": "humanize_cdrs",
+      "flag": "--humanize-cdrs",
+      "description": "Allow humanizing mutations in CDR regions (boolean flag)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool"
+    },
+    {
+      "name": "scheme",
+      "flag": "--scheme",
+      "description": "Antibody numbering scheme: imgt, chothia, kabat, martin (default: imgt)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "humanized_sequences",
+      "description": "FASTA file containing humanized antibody sequences",
+      "extension": ".fa",
+      "remote_path": "/root/outputs/*.fa",
+      "enable_flag": ""
+    },
+    {
+      "name": "output_csv",
+      "description": "CSV file with detailed humanization results",
+      "extension": ".csv",
+      "remote_path": "/root/outputs/*.csv",
+      "enable_flag": ""
+    }
+  ],
+  "example_inputs": {
+    "input_file": "fixmyrepo/test_input.fa",
+    "humanize_cdrs": true,
+    "scheme": "imgt"
+  },
+  "checkpoint_names": [],
+  "default_checkpoint": null,
+  "checkpoint_url": "https://github.com/Merck/Sapiens",
+  "conda_env_name": "biophi",
+  "conda_packages": [
+    "python>=3.7",
+    "abnumber",
+    "humanize",
+    "pdbfixer",
+    "prody",
+    "biopython",
+    "more-itertools",
+    "ipython",
+    "sapiens"
+  ],
+  "pip_packages": [
+    "abnumber",
+    "humanize",
+    "pdbfixer",
+    "prody",
+    "biopython",
+    "more-itertools",
+    "sapiens"
+  ],
+  "sync_patterns": [
+    "**/*.py",
+    "*.yaml",
+    "*.toml",
+    "setup.py"
+  ],
+  "docker_image": "quay.io/biocontainers/biophi:1.0.5--pyhdfd78af_0",
+  "docker_working_dir": "/data",
+  "gpu_required": false,
+  "setup_method": "docker",
+  "repo_install_cmd": null,
+  "checkpoint_download_cmd": null,
+  "special_pip_commands": [],
+  "environment_file": "environment.yml",
+  "setup_script": null,
+  "conda_channels": "bioconda conda-forge",
+  "conda_protected": [],
+  "gpu_type": null,
+  "notes": "BioPhi is a toolkit for antibody design. Docker image available via BioContainers. The package uses Sapiens (antibody language model) for humanization predictions, but GPU is not required as Sapiens can run on CPU. Installation via conda uses bioconda and conda-forge channels. Main dependencies include structural biology tools (OpenMM, PDBFixer, ProDy) and antibody numbering (abnumber). The package can be installed via pip, conda, or Docker.",
+  "script_path": null,
+  "foundation_packages": [
+    "openmm"
+  ],
+  "stable_packages": [
+    "python>=3.7",
+    "abnumber",
+    "humanize",
+    "pdbfixer",
+    "prody",
+    "biopython",
+    "more-itertools",
+    "ipython",
+    "sapiens"
+  ],
+  "runtime_packages": [],
+  "execution_strategy": "```\nSTRATEGY: BioPhi\n\nSUMMARY: Antibody design platform for humanization and humanness evaluation\n\nSETUP FLOW:\n1. Download OASis database - wget https://zenodo.org/record/5164685/files/OASis_9mers_v1.db.gz && gunzip OASis_9mers_v1.db.gz\n2. Create conda environment - conda create -n biophi python=3.9\n3. Install BioPhi - conda install biophi -c bioconda -c conda-forge --override-channels\n\nENV ACTIVATION: conda activate biophi\n\nPREDICTION PATTERN: biophi [command] [input_file] [options]\n- Commands: sapiens (humanization), oasis (humanness evaluation)\n- Input: FASTA files with antibody sequences\n- Output flags: --fasta-only, --scores-only, --mean-score-only, --output\n\nSPECIAL CONSIDERATIONS:\n- OASis database (22GB uncompressed) required for humanness evaluation\n- Export OASIS_DB_PATH environment variable before running: export OASIS_DB_PATH=/path/to/OASis_9mers_v1.db\n- Input convention: Both chains of each antibody should have same ID with optional _VL/_VH or _HC/_LC suffix\n- Can run without OASis DB for Sapiens-only humanization (use --fasta-only or score flags)\n- Docker alternative available if conda fails: docker run with volume mount for database\n- Web interface available via `biophi web` but CLI provides bulk processing\n\nWORKING DIR: repo root\n```",
+  "_fallbacks": {
+    "fallbacks_used": [
+      "phase2_extraction",
+      "phase2_extraction",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "phase2_extraction",
+      "phase2_extraction",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "phase2_extraction: Phase 1 exploration failed to produce JSON; Phase 2 forced extraction succeeded",
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_validation": {
+    "errors": [
+      "example_inputs.input_file: File does not exist: tests/pytest/data/fasta/single_vh.fasta"
+    ],
+    "warnings": [],
+    "auto_fixed": false
+  }
+}
